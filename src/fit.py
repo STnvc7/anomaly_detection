@@ -5,12 +5,12 @@ from omegaconf import DictConfig
 @hydra.main(config_path="../conf", config_name="config", version_base=None)
 def main(cfg: DictConfig):
     classifier = instantiate(cfg.classifier)
-    dataloader = instantiate(cfg.dataloader)
+    datamodule = instantiate(cfg.datamodule)
 
-    train_entries = dataloader.train_entries()
+    train_entries = datamodule.train_entries()
     classifier.fit(train_entries)
     
-    test_entries = dataloader.test_entries()
+    test_entries = datamodule.test_entries()
     classifier.predict(test_entries)
 
 

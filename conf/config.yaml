@@ -5,7 +5,7 @@ hydra:
 defaults:
     - _self_
     - classifier: ocsvm
-    - dataloader: mvtec
+    - datamodule: mvtec
 
 general:
     project_name: anomaly_detection

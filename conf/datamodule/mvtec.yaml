@@ -1,4 +1,4 @@
-_target_: data.datamodule.DataModule
+_target_: datamodule.PatchDataModule
 train_dir: "C:\\Users\\hiroh\\Downloads\\mvtec_anomaly_detection\\wood\\train\\good"
 test_dir: "C:\\Users\\hiroh\\Downloads\\mvtec_anomaly_detection\\wood\\test\\scratch"
 img_suffix: ".png"

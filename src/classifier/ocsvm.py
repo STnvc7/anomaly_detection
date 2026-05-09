@@ -6,8 +6,7 @@ from tqdm import tqdm
 import matplotlib.pyplot as plt
 
 from utils.plot import plot_patch_result
-from data.datamodule import Entries
-from interface.data import DataEntry
+from datamodule.patch import Entries
 from interface.embedding import ImageEmbedding
 from interface.classifier import Classifier
 
@@ -32,7 +31,7 @@ class OCSVM(Classifier):
         embeddings = []
         print("Extracting embeddings...")
         for entry in tqdm(entries):
-            embedding = self.embedding.extract(entry.patch) #[B, D]
+            embedding = self.embedding.extract(entry["patch"]) #[B, D]
             embeddings.extend([embedding[i] for i in range(embedding.shape[0])])
         embeddings = torch.stack(embeddings)
 
@@ -57,14 +56,14 @@ class OCSVM(Classifier):
         self.fitted_classifier = joblib.load(fpath)
         return
 
-    def predict(self, entries: Entries):
+    def predict(self, entries):
         print("Predicting...")
         for entry in tqdm(entries):
             self.predict_step(entry)
         return
 
-    def predict_step(self, entry: DataEntry):
-        embedding = self.embedding.extract(entry.patch)
+    def predict_step(self, entry):
+        embedding = self.embedding.extract(entry["patch"])
         if self.fitted_classifier is None:
             raise ValueError("Classifier not fitted yet")
         result = self.fitted_classifier.predict(embedding)
@@ -72,10 +71,10 @@ class OCSVM(Classifier):
         self.save_result(entry, result)
         return result
 
-    def save_result(self, entry: DataEntry, result: torch.Tensor):
-        fname = os.path.basename(entry.path)
+    def save_result(self, entry, result):
+        fname = os.path.basename(entry["path"])
         fpath = os.path.join(self.exp_path, "result", f"{fname}.png")
         os.makedirs(os.path.dirname(fpath), exist_ok=True)
-        fig = plot_patch_result(entry.img, result, self.patch_size)
+        fig = plot_patch_result(entry["img"], result, self.patch_size)
         fig.savefig(fpath)
         plt.close(fig)

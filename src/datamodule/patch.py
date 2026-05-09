@@ -5,9 +5,8 @@ from tqdm import tqdm
 import os
 
 from utils.tensor import create_patch, create_random_patch
-from interface.data import DataEntry
 
-class DataModule:
+class PatchDataModule:
     def __init__(
         self,
         train_dir: str,
@@ -69,7 +68,7 @@ class Entries:
             img = img.float() / max_value
         return img
         
-    def __getitem__(self, index: int) -> DataEntry:
+    def __getitem__(self, index: int):
         path = self.file_list[index]
         img = self._read_image(path)
         if self.random:
@@ -77,4 +76,4 @@ class Entries:
         else:
             patch = create_patch(img, self.patch_size)
 
-        return DataEntry(path=path, img=img, patch=patch)
+        return {"path": path, "img": img, "patch": patch}
