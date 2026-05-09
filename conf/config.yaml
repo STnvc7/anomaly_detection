@@ -1,0 +1,16 @@
+hydra:
+    run:
+        dir: ${general.exp_path}
+
+defaults:
+    - _self_
+    - classifier: ocsvm
+    - dataloader: mvtec
+
+general:
+    project_name: anomaly_detection
+    exp_name: example
+    exp_path: ./exp/${general.project_name}/${general.exp_name}
+    patch_size: [64, 64]
+    random_patch: false
+    num_patches: 256

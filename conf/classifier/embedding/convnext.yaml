@@ -1,0 +1,2 @@
+_target_: embedding.ConvNextEmbedding
+model_path: convnextv2_atto.fcmae

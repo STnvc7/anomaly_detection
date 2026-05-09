@@ -1,0 +1,2 @@
+_target_: embedding.YOLOEmbedding
+model_path: yolo26s-seg.pt

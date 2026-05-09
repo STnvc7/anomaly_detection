@@ -1,0 +1,7 @@
+_target_: data.datamodule.DataModule
+train_dir: "C:\\Users\\hiroh\\Downloads\\mvtec_anomaly_detection\\wood\\train\\good"
+test_dir: "C:\\Users\\hiroh\\Downloads\\mvtec_anomaly_detection\\wood\\test\\scratch"
+img_suffix: ".png"
+patch_size: ${general.patch_size}
+random: ${general.random_patch}
+num_patches: ${general.num_patches}
