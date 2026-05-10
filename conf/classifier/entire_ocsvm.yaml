@@ -1,0 +1,12 @@
+defaults:
+   - _self_
+   - embedding: yolo_shallow
+
+_target_: classifier.EntireOCSVM
+source_dimension: 768
+target_dimension: 128
+nu: 0.01
+kernel: poly
+gamma: scale
+degree: 5
+exp_path: ${general.exp_path}
