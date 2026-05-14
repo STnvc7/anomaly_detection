@@ -1,0 +1,3 @@
+_target_: sampler.KMeansSampler
+num_samples: 0.01
+num_iters: 20

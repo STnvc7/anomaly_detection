@@ -1,46 +1,17 @@
 import matplotlib.pyplot as plt
-import matplotlib.patches as patches_lib # 変数名の衝突を避けるため別名でインポート
-import torch
 
-def plot_patch_result(img: torch.Tensor, result: torch.Tensor, patch_size: tuple[int, int]):
-    """
-    Args:
-        img: (C, H, W) テンソル
-        result: (N,) 推論結果のラベル（-1が異常など）
-        patch_size: (ph, pw) パッチのピクセルサイズ
-    """
-    channels, h, w = img.shape
-    ph, pw = patch_size
+def plot_anomaly_map(img, anomaly_map, vmin=None, vmax=None):
+    fig, ax = plt.subplots(1, 2, figsize=(12, 6))
     
-    # 1. 横方向と縦方向にいくつのパッチが並んでいるかを計算
-    num_w = w // pw
-    num_h = h // ph
+    ax[0].imshow(img)
+    ax[1].imshow(img)
+
+    if vmin is None:
+        vmin = anomaly_map.min()
+    if vmax is None:
+        vmax = anomaly_map.max()
     
-    fig, ax = plt.subplots(1, figsize=(8, 8))
-    
-    # 表示用に (C, H, W) -> (H, W, C) に変換
-    display_img = img.permute(1, 2, 0).cpu().numpy()
-    ax.imshow(display_img)
-    
-    for idx, label in enumerate(result):
-        if label == -1:
-            # 2. インデックスからグリッド上の位置（行・列）を特定
-            # resultは(N,)で、create_patchにて (num_h * num_w) の順に並んでいる
-            row = idx // num_w
-            col = idx % num_w
-            
-            # 3. ピクセル座標に変換
-            y = row * ph
-            x = col * pw
-            
-            # 4. 矩形を描画
-            # patches.Rectangle は matplotlib.patches を指す必要がある
-            rect = patches_lib.Rectangle(
-                (x, y), pw, ph, 
-                linewidth=2, edgecolor='red', facecolor='red', alpha=0.3
-            )
-            ax.add_patch(rect)
-            
-    plt.axis('off')
-    plt.tight_layout()
+    im = ax[1].imshow(anomaly_map, cmap='jet', alpha=0.5, vmin=vmin, vmax=vmax)
+    # fig.colorbar(im, ax=ax[1])
+    fig.tight_layout()
     return fig

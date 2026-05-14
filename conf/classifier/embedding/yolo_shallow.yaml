@@ -1,3 +1,0 @@
-_target_: embedding.YOLOShallowEmbedding
-model_path: yolo26s-seg.pt
-target_indices: [6, 8]

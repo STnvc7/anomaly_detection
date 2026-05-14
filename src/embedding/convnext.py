@@ -18,3 +18,7 @@ class ConvNextEmbedding(ImageEmbedding):
         with torch.no_grad():
             feature = self.model(image)
         return feature
+
+if __name__ == "__main__":
+    embedding = ConvNextEmbedding()
+    print(embedding.model)

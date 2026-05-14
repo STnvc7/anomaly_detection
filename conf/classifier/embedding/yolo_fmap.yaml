@@ -1,0 +1,7 @@
+_target_: embedding.YOLOFeatureMap
+model_path: yolo26s-seg.pt
+target_indices: [6, 8]
+random_projection: true
+source_dimension: 768
+target_dimension: 128
+pooling_size: 3

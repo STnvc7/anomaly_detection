@@ -1,0 +1,8 @@
+defaults:
+  - _self_
+  - embedding: yolo_fmap
+  - sampler: kcenter
+
+_target_: classifier.PatchCore
+n_neighbors: 9
+exp_path: ${general.exp_path}
