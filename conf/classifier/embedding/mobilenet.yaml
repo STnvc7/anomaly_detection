@@ -1,0 +1,4 @@
+_target_: embedding.MobileNet
+model_path: mobilenetv3_small_100.lamb_in1k
+target_indices: [2, 3]
+pooling_size: 3

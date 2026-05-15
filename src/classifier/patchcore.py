@@ -17,7 +17,6 @@ class PatchCore(Classifier):
         self, 
         embedding: ImageEmbedding,
         sampler: Sampler,
-        n_neighbors: int,
         exp_path: str,
     ):
         self.embedding = embedding

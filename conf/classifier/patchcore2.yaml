@@ -1,0 +1,8 @@
+defaults:
+  - _self_
+  - embedding: mobilenet
+  - sampler: kcenter
+
+_target_: classifier.PatchCore2
+n_neighbors: 3
+exp_path: ${general.exp_path}

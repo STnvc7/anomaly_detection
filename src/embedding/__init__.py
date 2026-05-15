@@ -1,3 +1,3 @@
-from .yolo import YOLOEmbedding
-from .yolo_fmaps import YOLOFeatureMap
-from .convnext import ConvNextEmbedding
+from .yolo import YOLO
+from .convnext import ConvNext
+from .mobilenet import MobileNet

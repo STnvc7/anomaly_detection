@@ -3,7 +3,7 @@ import torch
 
 from interface.embedding import ImageEmbedding
 
-class ConvNextEmbedding(ImageEmbedding):
+class ConvNext(ImageEmbedding):
     def __init__(self, model_path: str='convnextv2_atto.fcmae'):
         self.model = timm.create_model(
             model_path,
@@ -20,5 +20,5 @@ class ConvNextEmbedding(ImageEmbedding):
         return feature
 
 if __name__ == "__main__":
-    embedding = ConvNextEmbedding()
+    embedding = ConvNext()
     print(embedding.model)
