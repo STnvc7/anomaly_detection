@@ -1,4 +1,6 @@
 _target_: embedding.MobileNet
 model_path: mobilenetv3_small_100.lamb_in1k
+# resize_size: [640, 640]
+resize_size: none
 target_indices: [2, 3]
 pooling_size: 3

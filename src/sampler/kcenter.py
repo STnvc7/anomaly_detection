@@ -4,10 +4,17 @@ from tqdm import tqdm
 
 
 class KCenterSampler:
-    def __init__(self, num_samples):
+    def __init__(self, num_samples, reduction_rate):
         self.num_samples = num_samples
+        self.reduction_rate = reduction_rate
 
     def sample(self, x):
+        if self.reduction_rate:
+            N= int(x.shape[0] * self.reduction_rate)
+            perm = torch.randperm(x.shape[0])
+            sampled_indices = perm[:N]
+            x = x[sampled_indices]
+        
         if isinstance(self.num_samples, int):
             num_samples = self.num_samples
         else:

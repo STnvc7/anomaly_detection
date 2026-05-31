@@ -9,6 +9,7 @@ class MobileNet(ImageEmbedding):
     def __init__(
         self,
         model_path: str = 'mobilenetv3_small_100.lamb_in1k',
+        resize_size: tuple[int, int] = (640, 640),
         target_indices: list[int] = [2, 3],
         pooling_size: int = 3,
     ):
@@ -18,13 +19,21 @@ class MobileNet(ImageEmbedding):
             features_only=True,
         ).eval()
         data_config = timm.data.resolve_model_data_config(self.model) #type: ignore
-        self.transform = timm.data.create_transform(**data_config, is_training=False) #type: ignore
+        if resize_size:
+            self.transform = nn.UpsamplingBilinear2d(tuple(resize_size))
+        else:
+            self.transform = None
         self.target_indices = target_indices
-        self.pooling = nn.AvgPool2d(pooling_size, stride=1, padding=(pooling_size - 1)//2)
+        self.pooling = nn.AvgPool2d(
+            pooling_size, 
+            stride=1, 
+            padding=(pooling_size - 1)//2
+        )
 
     @torch.inference_mode()
     def extract(self, image: torch.Tensor) -> torch.Tensor:
-        image = self.transform(image)
+        if self.transform:
+            image = self.transform(image)
         output = self.model(image)
         features = []
         for index in self.target_indices:

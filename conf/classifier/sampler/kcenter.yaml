@@ -1,2 +1,3 @@
 _target_: sampler.KCenterSampler
-num_samples: 0.01
+num_samples: 0.1
+reduction_rate: 0.1

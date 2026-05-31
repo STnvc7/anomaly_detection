@@ -34,6 +34,7 @@ class PatchCore2(Classifier):
             feature = self.embedding.extract(x) #[B, D]
             embeddings.append(feature)
         embeddings = torch.cat(embeddings, dim=0) #type: ignore
+        
         coreset = self.sampler.sample(embeddings)
         self.memory_bank = coreset
         return
